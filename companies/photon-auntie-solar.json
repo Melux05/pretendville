@@ -1,0 +1,60 @@
+{
+  "fictional": true,
+  "name": "Photon Auntie Solar",
+  "industry": "Solar energy",
+  "city": "Pune",
+  "country": "India",
+  "currency": "INR",
+  "taxRate": 18,
+  "founded": 2014,
+  "story": "Sunanda Phadnis is nobody's aunt in particular and everybody's aunt in practice. She started by helping one neighbor with an electricity bill, and then the whole street wanted panels. She still calls every customer to ask if the sun is behaving.",
+  "quirk": "The weekly forecast is presented by the sales team as a live drama in three acts.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "factory",
+    "color": "#ffd166",
+    "roofColor": "#ef476f",
+    "floors": 2,
+    "signSymbol": "sun"
+  },
+  "staff": [
+    {
+      "name": "Sunanda Phadnis",
+      "role": "Founder and Everybody's Aunt"
+    },
+    {
+      "name": "Rohan Gokhle",
+      "role": "Installation Lead"
+    },
+    {
+      "name": "Meher Dastoor",
+      "role": "Electrical Engineer"
+    },
+    {
+      "name": "Tejas Wagle",
+      "role": "Weather Drama Narrator"
+    }
+  ],
+  "services": [
+    {
+      "name": "Panel cleaning",
+      "unit": "visit",
+      "price": 1800
+    },
+    {
+      "name": "Site survey",
+      "unit": "visit",
+      "price": 2500
+    },
+    {
+      "name": "Inverter service",
+      "unit": "service",
+      "price": 3600
+    },
+    {
+      "name": "3 kW rooftop system",
+      "unit": "installation",
+      "price": 185000
+    }
+  ]
+}

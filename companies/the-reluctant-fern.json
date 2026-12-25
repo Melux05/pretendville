@@ -1,0 +1,56 @@
+{
+  "fictional": true,
+  "name": "The Reluctant Fern",
+  "industry": "Plant nursery",
+  "city": "Leipzig",
+  "country": "Germany",
+  "currency": "EUR",
+  "taxRate": 19,
+  "founded": 2019,
+  "story": "Jonas Wiesenthau killed eleven houseplants before the twelfth one refused to die. He took it as a sign and opened a nursery with that stubborn fern as managing director. They now supply plants to offices that have given up on plants.",
+  "quirk": "Every plant comes with a guarantee and a short letter of encouragement, addressed to the plant.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "greenhouse",
+    "color": "#e07a5f",
+    "roofColor": "#81b29a",
+    "floors": 1,
+    "signSymbol": "leaf"
+  },
+  "staff": [
+    {
+      "name": "Jonas Wiesenthau",
+      "role": "Assistant to the Fern"
+    },
+    {
+      "name": "Leyla Brandt",
+      "role": "Head Gardener"
+    },
+    {
+      "name": "Matthis Kranz",
+      "role": "Living Walls"
+    }
+  ],
+  "services": [
+    {
+      "name": "Repotting",
+      "unit": "plant",
+      "price": 22.5
+    },
+    {
+      "name": "Office plant, medium",
+      "unit": "plant",
+      "price": 48
+    },
+    {
+      "name": "Monthly plant care",
+      "unit": "month",
+      "price": 129
+    },
+    {
+      "name": "Living wall",
+      "unit": "installation",
+      "price": 1890
+    }
+  ]
+}

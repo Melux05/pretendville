@@ -1,0 +1,60 @@
+{
+  "fictional": true,
+  "name": "Midnight Crumb Society",
+  "industry": "Bakery",
+  "city": "Lisbon",
+  "country": "Portugal",
+  "currency": "EUR",
+  "taxRate": 23,
+  "founded": 2011,
+  "story": "Four friends who could not sleep began baking instead of counting sheep. The neighbors followed the smell, then formed a queue, then demanded opening hours. The ovens still start at midnight, because nobody has fixed the insomnia.",
+  "quirk": "The sourdough starter is called Beatriz, has her own chair at staff meetings and has never lost a vote.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "cafe",
+    "color": "#f7b267",
+    "roofColor": "#d1495b",
+    "floors": 2,
+    "signSymbol": "bread"
+  },
+  "staff": [
+    {
+      "name": "Tomás Avelar",
+      "role": "Head Baker, Night Shift"
+    },
+    {
+      "name": "Inês Quintal",
+      "role": "Pastry Lead"
+    },
+    {
+      "name": "Rui Salgueiro",
+      "role": "Deliveries Before Dawn"
+    },
+    {
+      "name": "Marta Peixe",
+      "role": "Keeper of Beatriz"
+    }
+  ],
+  "services": [
+    {
+      "name": "Sourdough loaf",
+      "unit": "loaf",
+      "price": 4.2
+    },
+    {
+      "name": "Custard tart box",
+      "unit": "box of 12",
+      "price": 15.5
+    },
+    {
+      "name": "Office breakfast for ten",
+      "unit": "delivery",
+      "price": 62
+    },
+    {
+      "name": "Bread baking evening",
+      "unit": "person",
+      "price": 45
+    }
+  ]
+}

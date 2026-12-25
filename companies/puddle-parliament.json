@@ -1,0 +1,56 @@
+{
+  "fictional": true,
+  "name": "Puddle Parliament",
+  "industry": "Umbrella repair",
+  "city": "Sapporo",
+  "country": "Japan",
+  "currency": "JPY",
+  "taxRate": 10,
+  "founded": 1978,
+  "story": "Haruka Mizuno believes no umbrella should be left behind in a train station. Her workshop has rescued thousands and returned most of them to their owners. The others are holding out for someone special in the front window.",
+  "quirk": "When it rains, the whole staff goes outside to see how their work is doing.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "townhouse",
+    "color": "#6c8ae4",
+    "roofColor": "#38467f",
+    "floors": 3,
+    "signSymbol": "umbrella"
+  },
+  "staff": [
+    {
+      "name": "Haruka Mizuno",
+      "role": "Director of Dryness"
+    },
+    {
+      "name": "Kenta Ishibori",
+      "role": "Rib and Spring Technician"
+    },
+    {
+      "name": "Yui Tanemura",
+      "role": "Fabric and Patterns"
+    }
+  ],
+  "services": [
+    {
+      "name": "Rib repair",
+      "unit": "umbrella",
+      "price": 1300
+    },
+    {
+      "name": "New canopy",
+      "unit": "umbrella",
+      "price": 4800
+    },
+    {
+      "name": "Handmade umbrella",
+      "unit": "umbrella",
+      "price": 16500
+    },
+    {
+      "name": "Lobby umbrella stand service",
+      "unit": "month",
+      "price": 7200
+    }
+  ]
+}

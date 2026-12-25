@@ -1,0 +1,28 @@
+{
+  "name": "pretendville",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A living 3D town of fictional companies, with a free static API of realistic demo data.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.ts",
+    "api": "node scripts/build-api.ts",
+    "dev": "npm run api && vite",
+    "build": "npm run validate && npm run api && tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/overpass": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

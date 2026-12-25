@@ -1,0 +1,56 @@
+{
+  "fictional": true,
+  "name": "Department of Wet Dogs",
+  "industry": "Dog grooming",
+  "city": "Hobart",
+  "country": "Australia",
+  "currency": "AUD",
+  "taxRate": 10,
+  "founded": 2017,
+  "story": "It sounds like a government office, and there are forms, but the forms only ask about favorite treats. Bridie Callow opened the Department after her own dog found the same mud puddle nine days in a row. The puddle is now listed as a business partner.",
+  "quirk": "Dogs take a number and wait their turn. Most of them respect the system.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "barn",
+    "color": "#e63946",
+    "roofColor": "#f1faee",
+    "floors": 2,
+    "signSymbol": "paw"
+  },
+  "staff": [
+    {
+      "name": "Bridie Callow",
+      "role": "Minister for Wet Dogs"
+    },
+    {
+      "name": "Angus Pell",
+      "role": "Head of Towels"
+    },
+    {
+      "name": "Tilly Marchetti",
+      "role": "Nail and Ear Officer"
+    }
+  ],
+  "services": [
+    {
+      "name": "Nail trim",
+      "unit": "dog",
+      "price": 25
+    },
+    {
+      "name": "Wash and dry, small dog",
+      "unit": "dog",
+      "price": 65
+    },
+    {
+      "name": "Wash and dry, large dog",
+      "unit": "dog",
+      "price": 110
+    },
+    {
+      "name": "Emergency mud response",
+      "unit": "callout",
+      "price": 145
+    }
+  ]
+}

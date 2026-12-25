@@ -1,0 +1,56 @@
+{
+  "fictional": true,
+  "name": "Wobblewheel Cycles",
+  "industry": "Bike shop",
+  "city": "Nairobi",
+  "country": "Kenya",
+  "currency": "KES",
+  "taxRate": 16,
+  "founded": 2016,
+  "story": "Wanjiru Oketch once fixed a stranger's bike at a traffic light before it turned green. The stranger told everyone. Now the shop keeps half the city's commuters rolling, and the traffic light has a small plaque.",
+  "quirk": "Test rides must include one lap with your feet off the pedals, shouting whee. It is in the terms and conditions.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "shop",
+    "color": "#ff7f51",
+    "roofColor": "#2a9d8f",
+    "floors": 2,
+    "signSymbol": "bicycle"
+  },
+  "staff": [
+    {
+      "name": "Wanjiru Oketch",
+      "role": "Founder and Head Mechanic"
+    },
+    {
+      "name": "Brian Mutiso",
+      "role": "Wheel Truing Specialist"
+    },
+    {
+      "name": "Achieng Barasa",
+      "role": "Fleet Manager"
+    }
+  ],
+  "services": [
+    {
+      "name": "Puncture repair",
+      "unit": "tire",
+      "price": 250
+    },
+    {
+      "name": "Full bike service",
+      "unit": "bike",
+      "price": 2800
+    },
+    {
+      "name": "Company fleet check",
+      "unit": "bike",
+      "price": 1200
+    },
+    {
+      "name": "City commuter bike",
+      "unit": "bike",
+      "price": 28500
+    }
+  ]
+}
