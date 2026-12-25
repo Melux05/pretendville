@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Pretendville, a town of fictional companies</title>
+    <meta name="description" content="A living 3D town of made up companies. Use them as realistic data in your demos and tests, or build your own." />
+    <meta name="theme-color" content="#3fbfe6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pretendville" />
+    <meta property="og:description" content="A living 3D town of made up companies. Use them as realistic data in your demos and tests, or build your own." />
+    <meta property="og:url" content="https://melux05.github.io/pretendville/" />
+    <meta property="og:image" content="https://melux05.github.io/pretendville/town.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="./api/companies.json" as="fetch" crossorigin />
+  </head>
+  <body data-mode="none">
+    <main id="town" aria-label="Map of Pretendville"></main>
+    <div id="tags" aria-hidden="true"></div>
+    <header class="top">
+      <div class="town-sign">
+        <h1>Pretendville</h1>
+        <p id="population">Pop. unknown</p>
+      </div>
+      <nav>
+        <a class="button" href="https://github.com/Melux05/pretendville#use-the-data" target="_blank" rel="noopener">Use the data</a>
+        <button id="build" class="button primary" type="button">Build your company</button>
+      </nav>
+    </header>
+    <aside id="panel" hidden></aside>
+    <div id="toast" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
