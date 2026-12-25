@@ -8,7 +8,7 @@ Pretendville is a living 3D town of fictional companies from all over the world.
 
 All companies in the data are fictional. No real people, no real companies, no keys and no sign-up.
 
-A real company can only stand in town as a landmark. Landmarks are clearly marked as real, live in [`landmarks/`](landmarks), are added only by the maintainer, and are never part of the data, the trades or the population. Today there is one: Styrke, run by the creator of Pretendville.
+A real company can only stand in town as a landmark. Landmarks are clearly marked as real, live in [`landmarks/`](landmarks), are added only by the maintainer, and are never part of the data, the trades or the population. Today there is one: Styrke, a startup co-founded by the creator of Pretendville.
 
 ## Use the data
 
