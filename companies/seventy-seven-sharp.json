@@ -1,0 +1,60 @@
+{
+  "fictional": true,
+  "name": "Seventy Seven Sharp",
+  "industry": "Piano tuning",
+  "city": "Guadalajara",
+  "country": "Mexico",
+  "currency": "MXN",
+  "taxRate": 16,
+  "founded": 2003,
+  "story": "Emilia Barragán can hear a flat key from across the street, which makes going out for dinner difficult. She turned the problem into a business. Her team now tunes everything from concert grands to the piano nobody remembers buying.",
+  "quirk": "Invoices are written in the key of G. Late payers receive a sad chord by phone.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "townhouse",
+    "color": "#c77dff",
+    "roofColor": "#5a189a",
+    "floors": 2,
+    "signSymbol": "music"
+  },
+  "staff": [
+    {
+      "name": "Emilia Barragán",
+      "role": "Founder and Perfect Pitch"
+    },
+    {
+      "name": "Nicolás Urrea",
+      "role": "Senior Tuner"
+    },
+    {
+      "name": "Jimena Cota",
+      "role": "Restoration"
+    },
+    {
+      "name": "Abel Montes",
+      "role": "Lifts Pianos, Hums"
+    }
+  ],
+  "services": [
+    {
+      "name": "Piano tuning",
+      "unit": "piano",
+      "price": 1450
+    },
+    {
+      "name": "Hammer and felt repair",
+      "unit": "repair",
+      "price": 3800
+    },
+    {
+      "name": "Concert standby",
+      "unit": "evening",
+      "price": 2900
+    },
+    {
+      "name": "Full restoration",
+      "unit": "piano",
+      "price": 48500
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "fictional": true,
+  "name": "Eleven Past Clockworks",
+  "industry": "Clock repair",
+  "city": "Busan",
+  "country": "South Korea",
+  "currency": "KRW",
+  "taxRate": 10,
+  "founded": 1986,
+  "story": "Every clock in the shop shows eleven minutes past something, because Noh Jaewon thinks eleven past is the most relaxed time of the hour. He repairs wristwatches, wall clocks and one very dramatic town hall tower. All of them leave on time.",
+  "quirk": "The staff lunch break has started late every day since 1986, and nobody can explain why.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "tower",
+    "color": "#2ec4b6",
+    "roofColor": "#ff9f1c",
+    "floors": 4,
+    "signSymbol": "clock"
+  },
+  "staff": [
+    {
+      "name": "Noh Jaewon",
+      "role": "Founder and Master Clockmaker"
+    },
+    {
+      "name": "Bae Sorin",
+      "role": "Watch Technician"
+    },
+    {
+      "name": "Gu Minho",
+      "role": "Tower Clocks, No Fear of Heights"
+    }
+  ],
+  "services": [
+    {
+      "name": "Watch battery",
+      "unit": "watch",
+      "price": 12000
+    },
+    {
+      "name": "Wall clock service",
+      "unit": "clock",
+      "price": 85000
+    },
+    {
+      "name": "Mainspring replacement",
+      "unit": "clock",
+      "price": 140000
+    },
+    {
+      "name": "Tower clock inspection",
+      "unit": "visit",
+      "price": 450000
+    }
+  ]
+}

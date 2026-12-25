@@ -1,0 +1,60 @@
+{
+  "fictional": true,
+  "name": "Drip & Daughters",
+  "industry": "Plumbing",
+  "city": "Malmö",
+  "country": "Sweden",
+  "currency": "SEK",
+  "taxRate": 25,
+  "founded": 1994,
+  "story": "Gunvor Drip started the firm with one wrench and two daughters who were promised it was only for the summer. That was thirty summers ago. Today they fix leaks all over town and argue about pipe tape in the van.",
+  "quirk": "Every repaired tap gets a name. The office keeps a birthday calendar for all 4,112 of them.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "workshop",
+    "color": "#4fa3d1",
+    "roofColor": "#f2c14e",
+    "floors": 2,
+    "signSymbol": "wrench"
+  },
+  "staff": [
+    {
+      "name": "Gunvor Drip",
+      "role": "Founder and Chief Listener to Pipes"
+    },
+    {
+      "name": "Alva Drip",
+      "role": "Master Plumber"
+    },
+    {
+      "name": "Signe Drip",
+      "role": "Plumber and Van DJ"
+    },
+    {
+      "name": "Omar Lindqvist",
+      "role": "Bookings and Tap Birthdays"
+    }
+  ],
+  "services": [
+    {
+      "name": "Plumbing work",
+      "unit": "hour",
+      "price": 895
+    },
+    {
+      "name": "Drain clearing",
+      "unit": "visit",
+      "price": 2400
+    },
+    {
+      "name": "Emergency callout",
+      "unit": "visit",
+      "price": 1950
+    },
+    {
+      "name": "Water heater installation",
+      "unit": "installation",
+      "price": 8900
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "fictional": true,
+  "name": "Objection Coffee Roasters",
+  "industry": "Coffee roasting",
+  "city": "Edinburgh",
+  "country": "United Kingdom",
+  "currency": "GBP",
+  "taxRate": 20,
+  "founded": 2015,
+  "story": "Three former lawyers discovered that they only enjoyed the coffee breaks. They resigned on a Tuesday and bought a roaster on the Wednesday. Every new blend is still cross-examined for an hour before it goes on sale.",
+  "quirk": "Customers may appeal a bad cup. So far the court has met twice and overruled both.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "shop",
+    "color": "#7f5539",
+    "roofColor": "#e6b8a2",
+    "floors": 3,
+    "signSymbol": "coffee"
+  },
+  "staff": [
+    {
+      "name": "Fiona Tarrant",
+      "role": "Roaster, Formerly Contracts"
+    },
+    {
+      "name": "Alasdair Quill",
+      "role": "Quality Control, Formerly Litigation"
+    },
+    {
+      "name": "Nadia Osei",
+      "role": "Subscriptions, Formerly Tax"
+    }
+  ],
+  "services": [
+    {
+      "name": "House blend beans",
+      "unit": "kg",
+      "price": 24
+    },
+    {
+      "name": "Office coffee subscription",
+      "unit": "month",
+      "price": 68
+    },
+    {
+      "name": "Espresso machine tune-up",
+      "unit": "visit",
+      "price": 145
+    },
+    {
+      "name": "Barista training",
+      "unit": "half day",
+      "price": 180
+    }
+  ]
+}

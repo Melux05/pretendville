@@ -1,0 +1,60 @@
+{
+  "fictional": true,
+  "name": "Gentle Rhino Movers",
+  "industry": "Moving company",
+  "city": "Recife",
+  "country": "Brazil",
+  "currency": "BRL",
+  "taxRate": 5,
+  "founded": 1999,
+  "story": "Caetano Muniz learned to move furniture by carrying his grandmother's glass cabinet up five floors without a clink. The cabinet became the entrance exam. Only nine people have ever passed, and they all work here.",
+  "quirk": "The crew says good night to every sofa after it has been put in place.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "factory",
+    "color": "#8d99ae",
+    "roofColor": "#ef233c",
+    "floors": 2,
+    "signSymbol": "truck"
+  },
+  "staff": [
+    {
+      "name": "Caetano Muniz",
+      "role": "Founder and Head Lifter"
+    },
+    {
+      "name": "Rosane Falcão",
+      "role": "Logistics"
+    },
+    {
+      "name": "Davi Brandt Lira",
+      "role": "Packing Artist"
+    },
+    {
+      "name": "Luiza Teles",
+      "role": "Sofa Relations"
+    }
+  ],
+  "services": [
+    {
+      "name": "Packing help",
+      "unit": "hour",
+      "price": 85
+    },
+    {
+      "name": "Storage room",
+      "unit": "month",
+      "price": 290
+    },
+    {
+      "name": "Small apartment move",
+      "unit": "move",
+      "price": 890
+    },
+    {
+      "name": "Piano move",
+      "unit": "piano",
+      "price": 1250
+    }
+  ]
+}

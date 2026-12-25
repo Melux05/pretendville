@@ -1,0 +1,60 @@
+{
+  "fictional": true,
+  "name": "Offandon Support Bureau",
+  "industry": "IT support",
+  "city": "Duluth",
+  "country": "United States",
+  "currency": "USD",
+  "taxRate": 8.875,
+  "founded": 2008,
+  "story": "The bureau was founded on a simple idea: turn it off, then turn it on. Eighteen years later they have expanded the method with a third step, which is to wait ten seconds. Customers describe the experience as calming.",
+  "quirk": "There is a museum in the lobby for cables nobody can identify. Admission is one cable.",
+  "contributor": "Melux05",
+  "building": {
+    "type": "tower",
+    "color": "#3d5a80",
+    "roofColor": "#ee6c4d",
+    "floors": 6,
+    "signSymbol": "computer"
+  },
+  "staff": [
+    {
+      "name": "Dale Underhill",
+      "role": "Senior Restart Engineer"
+    },
+    {
+      "name": "Priscilla Boone",
+      "role": "Network Whisperer"
+    },
+    {
+      "name": "Marcus Teller",
+      "role": "Printer Negotiator"
+    },
+    {
+      "name": "June Halloran",
+      "role": "Curator of Cables"
+    }
+  ],
+  "services": [
+    {
+      "name": "Remote support",
+      "unit": "hour",
+      "price": 95
+    },
+    {
+      "name": "On-site support",
+      "unit": "hour",
+      "price": 145
+    },
+    {
+      "name": "Small office network setup",
+      "unit": "project",
+      "price": 1250
+    },
+    {
+      "name": "Printer peace talks",
+      "unit": "visit",
+      "price": 180
+    }
+  ]
+}
