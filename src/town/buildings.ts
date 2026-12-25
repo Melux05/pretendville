@@ -223,6 +223,46 @@ export function buildHouse(seed: string, building: Building): BuiltHouse {
   return { geometry: b.build(), ...result };
 }
 
+/** The brand color of Styrke, from styrke.eu. */
+export const STYRKE_COLOR = "#7442b8";
+const STYRKE_SIGN = { width: 5.6, height: 1.5 };
+
+/** The Styrke office: three glass floors between pale slabs, a violet stairwell and a roof terrace. */
+export function buildStyrke(): { geometry: BufferGeometry; sign: { x: number; y: number; z: number; width: number; height: number }; height: number } {
+  const b = new Builder();
+  const w = 7.8, d = 5.6, storey = 2.05, violet = STYRKE_COLOR, pale = "#f4f0fa", frame = "#4a3d66";
+  const h = storey * 3 + 0.3, front = d / 2;
+  b.box(w + 0.7, 0.16, d + 1.2, "#ddd3ea", 0, 0, 0.2);
+  for (let floor = 0; floor < 3; floor++) {
+    const y = floor * storey;
+    b.box(w - 0.3, storey, d - 0.3, floor ? "#5b93bd" : "#8fd0ea", 0, y);
+    b.box(w + 0.2, 0.45, d + 0.2, pale, 0, y + storey - 0.15);
+    // Slim window frames, with a few rooms where someone is still at work.
+    for (const [length, depth, ry, amount] of [[w, d, 0, 6], [d, w, Math.PI / 2, 4], [w, d, Math.PI, 6], [d, w, -Math.PI / 2, 4]] as const) b.at(0, 0, 0, { ry }, () => {
+      const step = (length - 0.3) / amount;
+      for (let i = 0; i <= amount; i++) b.box(0.12, storey, 0.12, frame, i * step - (length - 0.3) / 2, y, depth / 2 - 0.13);
+      if (floor) for (let i = 0; i < amount; i++) if ((i * 3 + floor * 2 + amount) % 5 === 0) b.box(step - 0.2, storey - 0.65, 0.04, LIT, (i + 0.5) * step - (length - 0.3) / 2, y + 0.4, depth / 2 - 0.14);
+    });
+  }
+  b.box(w + 0.25, 0.14, d + 0.25, violet, 0, storey * 3 - 0.15);
+  // The stairwell runs up one corner, a little taller than the rest.
+  b.box(1.9, h + 0.9, d + 0.55, violet, -w / 2 + 0.85).box(2, 0.16, d + 0.65, tint(violet, 0.35), -w / 2 + 0.85, h + 0.9);
+  for (let i = 0; i < 3; i++) b.box(0.55, 1.1, 0.1, "#d9c8f2", -w / 2 + 0.85, 0.65 + i * storey, front + 0.27);
+  // The entrance.
+  b.box(2, 1.6, 0.16, frame, 0.95, 0, front).box(0.84, 1.42, 0.24, "#d5f1fb", 0.5, 0.05, front).box(0.84, 1.42, 0.24, "#d5f1fb", 1.4, 0.05, front);
+  b.box(2.8, 0.18, 1.4, violet, 0.95, 1.72, front + 0.6);
+  for (const x of [-0.3, 2.2]) b.cylinder(0.05, 0.05, 1.72, frame, x, 0, front + 1.15, {}, 6);
+  for (const x of [-1.3, 3.2]) b.box(1.1, 0.4, 0.55, pale, x, 0.1, front + 0.55).ball(0.36, "#4caf6d", x - 0.24, 0.65, front + 0.55).ball(0.3, "#6bbf59", x + 0.26, 0.6, front + 0.55);
+  // Solar panels and greenery on the roof.
+  for (const x of [0.1, 1.6, 3.1]) b.box(1.3, 0.08, 1.5, "#33507f", x, h + 0.35, -1.5, { rx: 0.35 }).box(0.1, 0.35, 0.1, frame, x, h, -1.5);
+  for (const z of [-0.2, 0.75]) b.box(0.5, 0.3, 0.8, pale, 3.4, h, z).ball(0.34, "#6bbf59", 3.4, h + 0.45, z);
+  // The frame that holds the rooftop sign.
+  const sign = { x: 0.8, y: h + 1.25, z: front - 0.3, ...STYRKE_SIGN };
+  b.box(sign.width + 0.24, sign.height + 0.24, 0.2, "#ffffff", sign.x, sign.y - sign.height / 2 - 0.12, sign.z - 0.12);
+  for (const x of [-2, 0, 2]) b.box(0.14, 0.8, 0.14, frame, sign.x + x, h, sign.z - 0.12);
+  return { geometry: b.build(), sign, height: sign.y + sign.height / 2 + 0.12 };
+}
+
 /** A small private home, for the neighbors between the companies. */
 export function drawCottage(b: Builder, rng: Rng): void {
   const wall = rng.pick(["#fff1d6", "#ffd9c7", "#d9ecf7", "#e6f3d3", "#f6dcec", "#ffeaa8"]);

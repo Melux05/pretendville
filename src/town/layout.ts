@@ -19,6 +19,8 @@ export interface Layout {
   lots: Lot[];
   bySlug: Map<string, Lot>;
   free: Lot[];
+  /** The plot by the fountain park, kept for the landmark. No company gets it, and it is never free. */
+  landmark: Lot;
 }
 
 function makeBlocks(columns: number, rows: number): Block[] {
@@ -43,7 +45,7 @@ export function createLayout(slugs: string[]): Layout {
   let columns = 3, rows = 3;
   let blocks = makeBlocks(columns, rows);
   const room = () => blocks.filter((block) => !block.park).length * LOTS_PER_BLOCK;
-  while (room() * 0.84 < slugs.length) {
+  while ((room() - 1) * 0.84 < slugs.length) {
     if (columns <= rows) columns++; else rows++;
     blocks = makeBlocks(columns, rows);
   }
@@ -56,7 +58,10 @@ export function createLayout(slugs: string[]): Layout {
     lots.push({ id: lots.length, block, x: block.x + half, z: block.z + half, ry: 0, side: "south" });
     lots.push({ id: lots.length, block, x: block.x + half, z: block.z - half, ry: Math.PI / 2, side: "east" });
   }
-  const taken = new Set<number>();
+  // Tied to the park and not to a number, so it stays across the street from the fountain in any size of town.
+  const center = blocks.find((block) => block.center)!;
+  const landmark = lots.find(({ block, side }) => block.i === center.i && block.j === center.j - 1 && side === "south")!;
+  const taken = new Set([landmark.id]);
   const bySlug = new Map<string, Lot>();
   for (const slug of [...slugs].sort()) {
     let id = hash(`${slug}:plot`) % lots.length;
@@ -68,6 +73,6 @@ export function createLayout(slugs: string[]): Layout {
   }
   return {
     columns, rows, halfW: (columns * PITCH) / 2, halfD: (rows * PITCH) / 2,
-    blocks, lots, bySlug, free: lots.filter((lot) => !taken.has(lot.id)),
+    blocks, lots, bySlug, landmark, free: lots.filter((lot) => !taken.has(lot.id)),
   };
 }

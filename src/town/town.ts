@@ -5,10 +5,10 @@ import {
 import { MapControls } from "three/addons/controls/MapControls.js";
 import type { Building } from "../../shared/company.ts";
 import { Builder, flatMaterial } from "./builder.ts";
-import { buildHouse, type BuiltHouse } from "./buildings.ts";
+import { buildHouse, buildStyrke, STYRKE_COLOR, type BuiltHouse } from "./buildings.ts";
 import { createLayout, type Layout, type Lot } from "./layout.ts";
 import { createScenery, WATER, type Scenery } from "./scenery.ts";
-import { Signs, type Sign } from "./signs.ts";
+import { landmarkSign, Signs, type Sign } from "./signs.ts";
 import { drawSymbol } from "./symbols.ts";
 import { Traffic, type Delivery } from "./traffic.ts";
 
@@ -17,7 +17,9 @@ export interface Resident { slug: string; name: string; building: Building }
 export interface Insets { top: number; right: number; bottom: number }
 
 interface House {
-  slug: string; lot: Lot; root: Group; body: Mesh; symbol: Mesh; sign: Sign; built: BuiltHouse; bounds: Box3; height: number;
+  slug: string; name: string; lot: Lot; root: Group; body: Mesh; bounds: Box3; height: number;
+  /** What a company has on its house. The landmark has its own sign instead. */
+  company: { symbol: Mesh; sign: Sign; built: BuiltHouse } | null;
   /** A small spring that makes the house bounce. */
   squash: number; velocity: number;
   /** Where the spring comes to rest. Below zero when the house ducks to show the one behind it. */
@@ -30,6 +32,7 @@ const HOME_ANGLE = new Spherical(1, Math.PI / 2 - 0.62, Math.PI / 4);
 
 export class Town {
   onSelect: (slug: string) => void = () => {};
+  onLandmark: () => void = () => {};
   onEmptyPlot: () => void = () => {};
   insets: () => Insets = () => ({ top: 0, right: 0, bottom: 0 });
 
@@ -44,6 +47,8 @@ export class Town {
   private signs = new Signs();
   private residents: Map<string, Resident>;
   private houses = new Map<string, House>();
+  /** A real company, kept apart from the residents. It never trades. */
+  private landmark: House;
   private preview: House | null = null;
   private previewLot: Lot;
   private previewSign: Sign | null = null;
@@ -66,7 +71,7 @@ export class Town {
   private big: boolean;
   private frames = 0;
 
-  constructor(container: HTMLElement, overlay: HTMLElement, residents: Resident[]) {
+  constructor(container: HTMLElement, overlay: HTMLElement, residents: Resident[], landmarkName: string) {
     this.container = container;
     this.overlay = overlay;
     this.residents = new Map(residents.map((resident) => [resident.slug, resident]));
@@ -97,6 +102,7 @@ export class Town {
     this.scenery = createScenery(this.scene, this.layout, sale, this.calm);
     for (const lot of sale) this.addSaleSign(lot);
     for (const { slug, name, building } of residents) this.houses.set(slug, this.addHouse(slug, name, building, this.layout.bySlug.get(slug)!));
+    this.landmark = this.addLandmark(landmarkName, this.layout.landmark);
     this.scenery.setSmoke([...this.houses.values()].flatMap((house) => this.smokeOf(house)));
     this.traffic = new Traffic(this.scene, this.layout);
 
@@ -148,11 +154,29 @@ export class Town {
     bounds.max.y = built.symbol.y + 1.5;
     const height = bounds.max.y;
     bounds.applyMatrix4(root.matrixWorld);
-    return { slug, lot, root, body, symbol, sign, built, bounds, height, squash: 0, velocity: 0, rest: 0 };
+    return { slug, name, lot, root, body, bounds, height, company: { symbol, sign, built }, squash: 0, velocity: 0, rest: 0 };
   }
 
+  private addLandmark(name: string, lot: Lot): House {
+    const { geometry, sign, height } = buildStyrke();
+    const root = new Group();
+    root.position.set(lot.x, 0.25, lot.z);
+    root.rotation.y = lot.ry;
+    const body = new Mesh(geometry, flatMaterial);
+    body.castShadow = body.receiveShadow = true;
+    const board = landmarkSign(name, STYRKE_COLOR, sign.width, sign.height);
+    board.position.set(sign.x, sign.y, sign.z);
+    root.add(body, board);
+    this.scene.add(root);
+    root.updateMatrixWorld();
+    const bounds = geometry.boundingBox!.clone().applyMatrix4(root.matrixWorld);
+    return { slug: "", name, lot, root, body, bounds, height, company: null, squash: 0, velocity: 0, rest: 0 };
+  }
+
+  private allHouses() { return [...this.houses.values(), this.landmark]; }
+
   private smokeOf(house: House) {
-    return house.built.smoke.map(({ x, y, z }) => house.root.localToWorld(new Vector3(x, y, z)));
+    return (house.company?.built.smoke ?? []).map(({ x, y, z }) => house.root.localToWorld(new Vector3(x, y, z)));
   }
 
   private addSaleSign(lot: Lot) {
@@ -199,7 +223,7 @@ export class Town {
     if (!this.preview) return;
     this.scene.remove(this.preview.root);
     this.preview.body.geometry.dispose();
-    this.preview.symbol.geometry.dispose();
+    this.preview.company?.symbol.geometry.dispose();
     this.preview = null;
   }
   private saleSignAt(lot: Lot, visible: boolean) {
@@ -264,6 +288,8 @@ export class Town {
     if (house) this.focusHouse(house);
   }
 
+  focusLandmark(): void { this.focusHouse(this.landmark); }
+
   private focusHouse(house: House) {
     this.marked = house;
     house.velocity += 2.2;
@@ -302,6 +328,7 @@ export class Town {
       if (!start || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 7 || performance.now() - start.time > 600) return;
       const hit = this.pick(event.clientX, event.clientY);
       if (hit === "plot") this.onEmptyPlot();
+      else if (hit === this.landmark) this.onLandmark();
       else if (hit) this.onSelect(hit.slug);
     });
     canvas.addEventListener("pointermove", (event) => {
@@ -313,7 +340,7 @@ export class Town {
       this.hovered = house;
       if (house) {
         house.velocity += 1.6;
-        this.hoverTag.element.textContent = this.residents.get(house.slug)?.name ?? "";
+        this.hoverTag.element.textContent = house.name;
       }
     });
     canvas.addEventListener("pointerleave", () => { this.hovered = null; });
@@ -333,7 +360,7 @@ export class Town {
       const distance = point.distanceTo(ray.origin);
       if (distance < nearest) { nearest = distance; best = result; }
     };
-    for (const house of this.houses.values()) consider(house.bounds, house);
+    for (const house of this.allHouses()) consider(house.bounds, house);
     for (const sign of this.forSale) if (sign.mesh.visible) consider(sign.bounds, "plot");
     return best;
   }
@@ -394,7 +421,7 @@ export class Town {
   /** Tall houses standing between the camera and the marked one politely duck. */
   private duck() {
     const marked = this.marked?.lot;
-    for (const house of this.houses.values()) {
+    for (const house of this.allHouses()) {
       house.rest = 0;
       if (!marked || house === this.marked) continue;
       const dx = house.lot.x - marked.x, dz = house.lot.z - marked.z;
@@ -410,8 +437,10 @@ export class Town {
     const tall = Math.max(0.04, 1 + house.squash);
     const wide = 1 - (house.squash - house.rest) * 0.35;
     house.root.scale.set(wide, tall, wide);
-    house.symbol.rotation.y = -house.lot.ry + Math.PI / 4 + Math.sin(this.time * 0.8 + house.lot.id) * 0.5;
-    house.symbol.position.y = house.built.symbol.y + Math.sin(this.time * 1.5 + house.lot.id * 1.7) * 0.09;
+    if (!house.company) return;
+    const { symbol, built } = house.company;
+    symbol.rotation.y = -house.lot.ry + Math.PI / 4 + Math.sin(this.time * 0.8 + house.lot.id) * 0.5;
+    symbol.position.y = built.symbol.y + Math.sin(this.time * 1.5 + house.lot.id * 1.7) * 0.09;
   }
 
   private frame(now: number) {
@@ -442,9 +471,9 @@ export class Town {
 
     this.duck();
     const near = this.camera.zoom > 1.15;
-    for (const house of this.houses.values()) {
+    for (const house of this.allHouses()) {
       this.animateHouse(house, delta);
-      house.sign.mesh.visible = near;
+      if (house.company) house.company.sign.mesh.visible = near;
     }
     if (this.preview) this.animateHouse(this.preview, delta);
     this.scenery.update(this.time, delta);

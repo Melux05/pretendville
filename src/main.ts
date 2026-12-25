@@ -1,11 +1,13 @@
 import "@fontsource-variable/overpass";
 import "./style.css";
+import styrke from "../landmarks/styrke.json";
 import type { CompanyIndex } from "../shared/generate.ts";
+import { STYRKE_COLOR } from "./town/buildings.ts";
 import { Town } from "./town/town.ts";
 import { loadCompany, loadIndex } from "./ui/api.ts";
 import { el, money } from "./ui/dom.ts";
 import { createForm } from "./ui/form.ts";
-import { renderCompany } from "./ui/panel.ts";
+import { renderCompany, renderLandmark } from "./ui/panel.ts";
 
 const find = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 const panel = find("#panel");
@@ -14,10 +16,10 @@ const mobile = matchMedia("(max-width: 760px)");
 
 function start({ companies }: CompanyIndex) {
   const bySlug = new Map(companies.map((company) => [company.slug, company]));
-  const town = new Town(stage, find("#tags"), companies);
-  find("#population").textContent = `Pop. ${companies.length} companies, all made up`;
+  const town = new Town(stage, find("#tags"), companies, styrke.name);
+  find("#population").textContent = `Pop. ${companies.length} made-up companies`;
 
-  let mode: "none" | "company" | "form" = "none";
+  let mode: "none" | "company" | "landmark" | "form" = "none";
   let opener: HTMLElement | null = null;
   town.insets = () => {
     if (mode === "none") return { top: 0, right: 0, bottom: 0 };
@@ -45,8 +47,14 @@ function start({ companies }: CompanyIndex) {
     town.focus(slug);
     panel.querySelector("h2")?.focus({ preventScroll: true });
   };
+  const openLandmark = () => {
+    show("landmark");
+    renderLandmark(panel, styrke, STYRKE_COLOR, close);
+    town.focusLandmark();
+    panel.querySelector("h2")?.focus({ preventScroll: true });
+  };
   const form = createForm({
-    taken: { slugs: new Set(bySlug.keys()), names: new Set(companies.map((company) => company.name.toLowerCase())) },
+    taken: { slugs: new Set(bySlug.keys()), names: new Set([...companies, styrke].map(({ name }) => name.toLowerCase())) },
     change: (name, building) => town.showPreview(name, building),
     close,
     sent: () => town.celebratePreview(),
@@ -60,6 +68,7 @@ function start({ companies }: CompanyIndex) {
   };
 
   town.onSelect = openCompany;
+  town.onLandmark = openLandmark;
   town.onEmptyPlot = openForm;
   find("#build").onclick = openForm;
   addEventListener("keydown", (event) => { if (event.key === "Escape" && mode !== "none") close(); });
