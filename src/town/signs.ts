@@ -6,6 +6,25 @@ interface Sheet { context: CanvasRenderingContext2D; texture: CanvasTexture; mat
 
 export interface Sign { mesh: Mesh; write: (text: string, background: string) => void }
 
+/** The big rooftop sign of a landmark. It has its own texture, so it stays sharp up close. */
+export function landmarkSign(text: string, color: string, width: number, height: number): Mesh {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1024;
+  canvas.height = Math.round((1024 * height) / width);
+  const context = canvas.getContext("2d")!;
+  context.fillStyle = color;
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = "#ffffff";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.font = `800 ${Math.round(canvas.height * 0.72)}px "Overpass Variable", system-ui, sans-serif`;
+  context.fillText(text, canvas.width / 2, canvas.height * 0.55, canvas.width * 0.9);
+  const texture = new CanvasTexture(canvas);
+  texture.colorSpace = SRGBColorSpace;
+  texture.anisotropy = 4;
+  return new Mesh(new PlaneGeometry(width, height), new MeshBasicMaterial({ map: texture }));
+}
+
 /** Name boards. Many names share one texture, so two hundred signs stay cheap. */
 export class Signs {
   private sheets: Sheet[] = [];

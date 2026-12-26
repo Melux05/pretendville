@@ -17,24 +17,38 @@ function paper(id: string, customer: string, status: string, total: string, text
   );
 }
 
+export interface Landmark { name: string; tagline: string; text: string; link: string; note: string }
+
+function frame(root: HTMLElement, title: string, line: string, roofColor: string, wall: string, close: () => void, ...content: Node[]) {
+  const roof = el("div", { className: "roof" });
+  roof.style.setProperty("--roof", roofColor);
+  roof.style.setProperty("--wall", wall);
+  root.replaceChildren(
+    roof,
+    el("header", { className: "panel-head" },
+      el("div", {}, el("h2", { tabIndex: -1 }, title), el("p", {}, line)),
+      el("button", { type: "button", className: "close", onclick: close, attrs: { "aria-label": "Close" } }, "×")),
+    ...content,
+  );
+}
+
+/** A real company, so there is no paperwork: only who they are and a link. */
+export function renderLandmark(root: HTMLElement, landmark: Landmark, color: string, close: () => void): void {
+  frame(root, landmark.name, landmark.tagline, color, "#ffffff", close,
+    el("div", { className: "panel-body" },
+      el("p", { className: "story" }, landmark.text),
+      el("p", { className: "quirk" }, landmark.note)),
+    el("div", { className: "actions" },
+      el("a", { className: "primary", href: landmark.link, target: "_blank", rel: "noopener" }, `Visit ${landmark.name}`)));
+}
+
 /** Fills the side panel with everything about one company. */
 export function renderCompany(root: HTMLElement, summary: CompanySummary, open: (slug: string) => void, close: () => void): void {
   const body = el("div", { className: "panel-body", tabIndex: 0 }, el("p", { className: "dim" }, "Opening the filing cabinet..."));
   const tabs = el("div", { className: "tabs", attrs: { role: "tablist", "aria-label": "Company details" } });
   const actions = el("div", { className: "actions" });
-  const closeButton = el("button", { type: "button", className: "close", onclick: close, attrs: { "aria-label": "Close" } }, "×");
-  const roof = el("div", { className: "roof" });
-  roof.style.setProperty("--roof", summary.building.roofColor);
-  roof.style.setProperty("--wall", summary.building.color);
-  root.replaceChildren(
-    roof,
-    el("header", { className: "panel-head" },
-      el("div", {},
-        el("h2", { tabIndex: -1 }, summary.name),
-        el("p", {}, `${summary.industry} in ${summary.city}, ${summary.country}. Since ${summary.founded}.`)),
-      closeButton),
-    tabs, body, actions,
-  );
+  frame(root, summary.name, `${summary.industry} in ${summary.city}, ${summary.country}. Since ${summary.founded}.`,
+    summary.building.roofColor, summary.building.color, close, tabs, body, actions);
 
   loadCompany(summary.slug).then((company) => {
     if (!body.isConnected) return;

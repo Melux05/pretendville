@@ -22,7 +22,7 @@ Open your file, press the pencil, correct it and commit again. The check runs ag
 
 ## What makes a good company
 
-- **Make it up.** No real people, companies, addresses or brands.
+- **Make it up.** No real people, companies, addresses or brands. All companies in the data are fictional. Real ones are clearly marked landmarks in `landmarks/`, added only by the maintainer, so please don't send pull requests for those.
 - **Be warm.** Laugh with people, not at them. Skip national stereotypes.
 - **Be believable.** Use prices that make sense in the city and currency you picked.
 - **Write in English**, short and natural.

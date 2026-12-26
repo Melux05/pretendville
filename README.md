@@ -6,7 +6,9 @@
 
 Pretendville is a living 3D town of fictional companies from all over the world. Each one has a story, a staff, prices, customers, quotes, work orders and invoices that add up. Use them as realistic data in your demos and tests, or build a company of your own and watch it get a building in town.
 
-Everything is made up. No real people, no real companies, no keys and no sign-up.
+All companies in the data are fictional. No real people, no real companies, no keys and no sign-up.
+
+A real company can only stand in town as a landmark. Landmarks are clearly marked as real, live in [`landmarks/`](landmarks), are added only by the maintainer, and are never part of the data, the trades or the population. Today there is one: Styrke, a startup co-founded by the creator of Pretendville.
 
 ## Use the data
 
@@ -52,7 +54,7 @@ npm install
 npm run dev
 ```
 
-One company is one file in [`companies/`](companies). `npm run build` checks the files, generates the API and builds the site into `dist/`.
+One fictional company is one file in [`companies/`](companies). `npm run build` checks the files, generates the API and builds the site into `dist/`.
 
 ## License
 
